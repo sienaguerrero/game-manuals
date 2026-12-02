@@ -1,0 +1,44 @@
+[
+  {
+    "id": "oni-pc-mac-2001",
+    "file": "ONI.TXT",
+    "title": "Oni",
+    "edition": "PC/Mac",
+    "platform": "Windows, Mac OS",
+    "year": 2001,
+    "developer": "Bungie West",
+    "publisher": "Gathering of Developers",
+    "pages": null,
+    "scan": null,
+    "facts": "from memory, unverified",
+    "notes": "Third-person action, hand-to-hand and gunplay. Check the publisher line against the physical manual, the Mac box may credit a different one."
+  },
+  {
+    "id": "halo-ce-xbox-2001",
+    "file": "HALO.TXT",
+    "title": "Halo: Combat Evolved",
+    "edition": "Xbox",
+    "platform": "Xbox",
+    "year": 2001,
+    "developer": "Bungie",
+    "publisher": "Microsoft Game Studios",
+    "pages": null,
+    "scan": null,
+    "facts": "from memory, unverified",
+    "notes": "Xbox launch title. The original black-label manual and the later Platinum Hits reprint may differ, note which one gets scanned."
+  },
+  {
+    "id": "halo-ce-pc-mac-2003",
+    "file": "HALOPC.TXT",
+    "title": "Halo: Combat Evolved",
+    "edition": "PC/Mac",
+    "platform": "Windows, Mac OS X",
+    "year": 2003,
+    "developer": "Bungie, PC port by Gearbox Software",
+    "publisher": "Microsoft Game Studios",
+    "pages": null,
+    "scan": null,
+    "facts": "from memory, unverified",
+    "notes": "The Mac release was a separate port with its own publisher and likely its own manual. Split this into two entries if both turn up."
+  }
+]

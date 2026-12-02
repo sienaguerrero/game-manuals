@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MANUALS.EXE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar bar-top">
+    <span class="bar-title">MANUALS.EXE</span>
+    <span>Game Manual Shelf</span>
+    <span class="bar-right">v0.1</span>
+  </header>
+
+  <main class="screen">
+    <section class="window shelf" aria-labelledby="shelf-title">
+      <h2 class="window-title" id="shelf-title">Shelf</h2>
+      <ul class="menu" id="menu"></ul>
+    </section>
+
+    <section class="window details" aria-labelledby="details-title" aria-live="polite">
+      <h2 class="window-title" id="details-title">Manual</h2>
+      <h1 class="manual-title" id="manual-title"></h1>
+      <p class="manual-edition" id="manual-edition"></p>
+      <dl class="facts" id="facts"></dl>
+      <p class="scan-status" id="scan-status"></p>
+      <p class="notes" id="notes"></p>
+      <p class="facts-source" id="facts-source"></p>
+    </section>
+  </main>
+
+  <p class="prompt" aria-hidden="true">C:\MANUALS&gt;<span id="prompt-command"></span><span class="cursor">_</span></p>
+
+  <footer class="bar bar-bottom">
+    <span><b>&uarr;&darr;</b> Select</span>
+    <span><b>Home</b> First</span>
+    <span><b>End</b> Last</span>
+    <span class="bar-right" id="counts"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+@font-face {
+  font-family: "IBM VGA 8x16";
+  src: url("fonts/WebPlus_IBM_VGA_8x16.woff") format("woff");
+  font-display: block;
+}
+
+:root {
+  --black: #000000;
+  --blue: #0000aa;
+  --cyan: #00aaaa;
+  --red: #aa0000;
+  --gray: #aaaaaa;
+  --dark-gray: #555555;
+  --bright-cyan: #55ffff;
+  --yellow: #ffff55;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--blue);
+  color: var(--gray);
+  font-family: "IBM VGA 8x16", Menlo, Consolas, "Courier New", monospace;
+  font-size: 16px;
+  -webkit-font-smoothing: none;
+  line-height: 1.25;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bar {
+  background: var(--gray);
+  color: var(--black);
+  display: flex;
+  gap: 3ch;
+  padding: 0 1ch;
+}
+
+.bar b {
+  color: var(--red);
+  font-weight: normal;
+}
+
+.bar-title {
+  background: var(--black);
+  color: var(--yellow);
+  padding: 0 1ch;
+  margin-left: -1ch;
+}
+
+.bar-right {
+  margin-left: auto;
+}
+
+.screen {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(26ch, 1fr) minmax(0, 2fr);
+  gap: 3ch;
+  align-items: start;
+  padding: 2.5rem 3ch 1.25rem;
+  max-width: 110ch;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.window {
+  position: relative;
+  border: 4px double var(--white);
+  padding: 1.25rem 2ch;
+  box-shadow: 2ch 1.25rem 0 var(--black);
+}
+
+.shelf {
+  background: var(--gray);
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.details {
+  background: var(--cyan);
+  color: var(--black);
+  min-height: 22rem;
+}
+
+.window-title {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 1ch;
+  font-size: 1rem;
+  font-weight: normal;
+  white-space: nowrap;
+  background: inherit;
+}
+
+.menu {
+  list-style: none;
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 0 1ch;
+  cursor: pointer;
+}
+
+.menu button .hotkey {
+  color: var(--red);
+}
+
+.menu button[aria-current="true"] {
+  background: var(--black);
+  color: var(--white);
+}
+
+.menu button[aria-current="true"] .hotkey {
+  color: var(--yellow);
+}
+
+.menu button:focus-visible {
+  outline: 2px dotted var(--yellow);
+  outline-offset: -2px;
+}
+
+.manual-title {
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: normal;
+  color: var(--white);
+  text-shadow: 2px 2px 0 var(--black);
+  text-transform: uppercase;
+}
+
+.manual-edition {
+  color: var(--yellow);
+  text-shadow: 1px 1px 0 var(--black);
+  margin-bottom: 1.25rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 11ch minmax(0, 1fr);
+  margin-bottom: 1.25rem;
+}
+
+.facts dt::after {
+  content: ":";
+}
+
+.facts dd {
+  color: var(--white);
+}
+
+.scan-status {
+  display: inline-block;
+  background: var(--red);
+  color: var(--yellow);
+  padding: 0 1ch;
+  margin-bottom: 1.25rem;
+}
+
+.scan-status[data-scanned="true"] {
+  background: var(--black);
+  color: var(--bright-cyan);
+}
+
+.notes {
+  margin-bottom: 1.25rem;
+}
+
+.facts-source {
+  color: var(--blue);
+}
+
+.prompt {
+  padding: 0 3ch 1.25rem;
+  max-width: 110ch;
+  width: 100%;
+  margin: 0 auto;
+  color: var(--gray);
+}
+
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 2rem 2ch 1.25rem;
+  }
+
+  .window {
+    box-shadow: 1ch 0.75rem 0 var(--black);
+  }
+
+  .bar {
+    gap: 2ch;
+    flex-wrap: wrap;
+  }
+}
