@@ -53,7 +53,7 @@ function renderMenu() {
       button.type = "button";
       const hotkey = document.createElement("span");
       hotkey.className = "hotkey";
-      hotkey.textContent = String(i + 1);
+      hotkey.textContent = i < 10 ? String((i + 1) % 10) : " ";
       button.append(hotkey, ` ${manual.title} (${manual.edition})`);
       button.addEventListener("click", () => show(i, false));
       item.append(button);
@@ -64,12 +64,12 @@ function renderMenu() {
 
 document.addEventListener("keydown", (event) => {
   if (!manuals.length || event.metaKey || event.ctrlKey || event.altKey) return;
-  const digit = Number(event.key);
+  const digit = /^[0-9]$/.test(event.key) ? (Number(event.key) + 9) % 10 : -1;
   if (event.key === "ArrowDown") show(selected + 1, true);
   else if (event.key === "ArrowUp") show(selected - 1, true);
   else if (event.key === "Home") show(0, true);
   else if (event.key === "End") show(manuals.length - 1, true);
-  else if (digit >= 1 && digit <= manuals.length) show(digit - 1, true);
+  else if (digit >= 0 && digit < manuals.length) show(digit, true);
   else return;
   event.preventDefault();
 });
