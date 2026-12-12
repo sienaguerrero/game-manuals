@@ -10,6 +10,12 @@ python3 -m http.server 4251 --directory /Users/sienaguerrero/Github/game-manuals
 
 Then open http://localhost:4251. The page loads its data with `fetch`, so it needs a server and will not work from a `file://` address.
 
+To have the page update each time you save HTML, CSS or JavaScript, use Vite instead. It needs Node, and a connection the first time; after that, add `--offline` after `npx` to run it without one.
+
+```bash
+npx vite@8 /Users/sienaguerrero/Github/game-manuals --port 4251
+```
+
 ## Add a manual
 
 Append an object to `data/manuals.json`:
